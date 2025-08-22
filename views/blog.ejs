@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <%- include('./partials/head.ejs') %>
+    <title>Blog</title>
+    <style>
+        pre {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            /* Prevent horizontal scroll */
+            overflow-x: hidden;  
+            word-wrap: break-word; 
+            white-space: normal;  
+        }
+    </style>
+</head>
+<body>
+    <%- include('./partials/nav') %> 
+    
+    <div class="container mt-4">
+        <h1><%= blog.title %></h1>
+        <img src="<%= blog.coverImageURL %>" alt="cover image" width="500px">
+        <pre class="container mt-3"><%= blog.body %></pre>
+    </div>
+
+    <div class="container mt-4">
+        <img src="<%= blog.createdBy.profileImageURL %>" width="50px" alt="profilepic"><%= blog.createdBy.fullName %>
+    </div>
+
+    <div class="container mt-3">
+        <h4>Comments (<%= comments.length %>)</h4>
+
+        <% if (locals.user) { %>
+        <form action="/blog/comment/<%= blog._id %>" method="post">   
+            <div class="mb-3">
+                <input type="text" name="content" class="form-control" placeholder="Enter your Comment...">
+            </div>
+            <div class="container mt-3">
+                <button type="submit" class="btn btn-primary">Add</button>
+            </div>
+        </form>
+        <% } %>
+
+        <div >
+            <% comments.forEach(comment => { %>
+                <div class="container mt-3">
+                    <img src="<%= comment.createdBy.profileImageURL %>" width="50px" alt="profile">
+                    <%= comment.createdBy.fullName %>
+                    <pre><%= comment.content %></pre>
+                </div>
+            <% }) %>
+        </div>
+    </div>
+    
+    <%- include('./partials/scripts.ejs') %>
+</body>
+</html>
